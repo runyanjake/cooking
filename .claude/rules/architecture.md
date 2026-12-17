@@ -20,3 +20,12 @@
 - Build warnings about `<img>` vs `<Image />` in RecipeMarkdown and RecipeCardImage are intentional
 - The About page is hand-written JSX, not markdown; it shares body typography with recipe tabs through `MARKDOWN_BODY_CLASSES`. Change spacing there rather than per page. Class strings must live in `components/` or `app/` — Tailwind doesn't scan `lib/`
 - Never add redundant ARIA roles on semantic elements (`<main>`, `<aside>`, `<footer>` already carry implicit roles)
+- Never put `role="listitem"` on links or buttons — it replaces their native role. Use a real `<ul>`/`<li>` (or `<dl>` for label/value pairs) around them instead
+
+## Mobile Layout
+
+- Design for 320px wide first. Use phone sizes as the base and step up at `sm:` (e.g. `text-3xl sm:text-4xl md:text-5xl` for page titles, `p-4 sm:p-6 md:p-8` for panels) — don't use desktop spacing at every width
+- Rows of inline metadata must use `flex-wrap`, or they push the page wider than the screen
+- The header's Home link is hidden below `sm` because the logo already links home; adding nav items means checking that the header still fits at 320px
+- RecipeTabs bleeds to the screen edges below `sm` (`-mx-4`, matching `<main>`'s `px-4`); if `<main>`'s padding changes, change that too
+- RecipeGridCard is a thumbnail-plus-text row below `sm` and a stacked card above it

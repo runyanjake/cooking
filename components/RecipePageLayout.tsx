@@ -15,7 +15,7 @@ export default function RecipePageLayout({ recipe, children }: RecipePageLayoutP
         <nav aria-label="Breadcrumb">
           <Link
             href="/recipes"
-            className="inline-flex items-center gap-2 mb-6 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 mb-4 sm:mb-6 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
             aria-label="Back to recipes list"
           >
             <span aria-hidden="true">←</span>
@@ -23,15 +23,15 @@ export default function RecipePageLayout({ recipe, children }: RecipePageLayoutP
           </Link>
         </nav>
 
-        <header className="mb-8 space-y-4">
-          <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+        <header className="mb-6 sm:mb-8 space-y-3 sm:space-y-4">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600 dark:text-gray-400">
             <Link
               href={`/recipes?category=${encodeURIComponent(recipe.category)}`}
               className="capitalize hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               {recipe.category}
             </Link>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <time dateTime={recipe.date}>
               Published {new Date(recipe.date).toLocaleDateString('en-US', {
                 year: 'numeric',
@@ -41,7 +41,7 @@ export default function RecipePageLayout({ recipe, children }: RecipePageLayoutP
             </time>
             {recipe.lastUpdated !== recipe.date && (
               <>
-                <span>•</span>
+                <span aria-hidden="true">•</span>
                 <time dateTime={recipe.lastUpdated}>
                   Updated {new Date(recipe.lastUpdated).toLocaleDateString('en-US', {
                     year: 'numeric',
@@ -53,45 +53,45 @@ export default function RecipePageLayout({ recipe, children }: RecipePageLayoutP
             )}
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
             {recipe.title}
           </h1>
 
-          <p className="text-xl text-gray-600 dark:text-gray-400">
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400">
             {recipe.description}
           </p>
 
-          <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400" role="list" aria-label="Recipe timing and details">
-            <div className="flex items-center gap-2" role="listitem">
-              <span className="font-medium">Prep:</span>
-              <span>{recipe.prepTime} min</span>
+          <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600 dark:text-gray-400" aria-label="Recipe timing and details">
+            <div className="flex items-center gap-1.5">
+              <dt className="font-medium">Prep:</dt>
+              <dd>{recipe.prepTime} min</dd>
             </div>
-            <div className="flex items-center gap-2" role="listitem">
-              <span className="font-medium">Cook:</span>
-              <span>{recipe.cookTime} min</span>
+            <div className="flex items-center gap-1.5">
+              <dt className="font-medium">Cook:</dt>
+              <dd>{recipe.cookTime} min</dd>
             </div>
-            <div className="flex items-center gap-2" role="listitem">
-              <span className="font-medium">Servings:</span>
-              <span>{recipe.servings}</span>
+            <div className="flex items-center gap-1.5">
+              <dt className="font-medium">Servings:</dt>
+              <dd>{recipe.servings}</dd>
             </div>
-          </div>
+          </dl>
 
-          <div className="flex flex-wrap gap-2" role="list" aria-label="Recipe tags">
+          <ul className="flex flex-wrap gap-2" aria-label="Recipe tags">
             {recipe.tags.map((tag) => (
-              <Link
-                key={tag}
-                href={`/recipes?tags=${encodeURIComponent(tag)}`}
-                role="listitem"
-                className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-              >
-                {capitalize(tag)}
-              </Link>
+              <li key={tag}>
+                <Link
+                  href={`/recipes?tags=${encodeURIComponent(tag)}`}
+                  className="block px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                >
+                  {capitalize(tag)}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </header>
 
         {/* Recipe content: intro prose + section tabs + outro prose */}
-        <div className={`prose prose-lg dark:prose-invert max-w-none
+        <div className={`prose sm:prose-lg dark:prose-invert max-w-none
           prose-p:text-gray-700 dark:prose-p:text-gray-300
           prose-headings:text-gray-900 dark:prose-headings:text-white
           prose-h1:text-2xl prose-h1:md:text-3xl prose-h1:font-bold prose-h1:mt-8 prose-h1:mb-4

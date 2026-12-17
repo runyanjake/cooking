@@ -38,7 +38,7 @@ export default function RecipeLayout({
   return (
     <div>
       {/* Mobile filter button */}
-      <div className="lg:hidden mb-4">
+      <div className="lg:hidden mb-3">
         <button
           type="button"
           onClick={() => setSidebarOpen(true)}

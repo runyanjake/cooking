@@ -38,7 +38,7 @@ export default function ActiveFilters({ filters, onFilterChange }: ActiveFilters
           key={chip.key}
           type="button"
           onClick={() => onFilterChange(chip.remove)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-1 pl-3 pr-2 text-sm text-gray-800 dark:text-gray-200 hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-1.5 pl-3 pr-2 text-sm text-gray-800 dark:text-gray-200 hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           aria-label={`Remove filter: ${chip.label}`}
         >
           {chip.label}
