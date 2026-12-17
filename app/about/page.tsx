@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="max-w-4xl mx-auto">
-      <header className="mb-8 space-y-4">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
+      <header className="mb-6 sm:mb-8 space-y-3 sm:space-y-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
           About PWS Recipes
         </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400">
+        <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400">
           Explore recipes in a user-friendly manner on a website that prioritizes your cooking experience over monetizing your clicks.
         </p>
       </header>

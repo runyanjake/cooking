@@ -115,7 +115,7 @@ export default function RecipesClient({ recipes, categories, tags }: RecipesClie
       filters={filters}
       onFilterChange={updateFilters}
     >
-      <div className="mb-6 space-y-3">
+      <div className="mb-4 sm:mb-6 space-y-3">
         <p className="text-sm text-gray-600 dark:text-gray-400" aria-live="polite">
           {filteredRecipes.length === recipes.length
             ? `${recipes.length} recipes`
@@ -125,7 +125,7 @@ export default function RecipesClient({ recipes, categories, tags }: RecipesClie
       </div>
 
       {filteredRecipes.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
           {filteredRecipes.map((recipe) => (
             <RecipeGridCard key={`${recipe.category}/${recipe.slug}`} recipe={recipe} />
           ))}

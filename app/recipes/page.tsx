@@ -14,8 +14,8 @@ export default function RecipesPage() {
   const tags = getAllTags();
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+    <div className="space-y-4 sm:space-y-8">
+      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
         Recipes
       </h1>
 
