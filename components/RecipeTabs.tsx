@@ -29,7 +29,7 @@ export default function RecipeTabs({ tabs }: { tabs: RecipeTab[] }) {
   if (tabs.length === 0) return null;
 
   return (
-    <div className="not-prose bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden my-8">
+    <div className="not-prose bg-white dark:bg-gray-800 -mx-4 sm:mx-0 sm:rounded-lg sm:shadow-lg border-y sm:border border-gray-200 dark:border-gray-700 overflow-hidden my-6 sm:my-8">
       <div className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
         <div className="flex overflow-x-auto" role="tablist" aria-label="Recipe sections">
           {tabs.map((tab, index) => {
@@ -45,7 +45,7 @@ export default function RecipeTabs({ tabs }: { tabs: RecipeTab[] }) {
                 aria-controls={`tab-panel-${tab.id}`}
                 id={`tab-${tab.id}`}
                 tabIndex={selected ? 0 : -1}
-                className={`flex-shrink-0 px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
+                className={`flex-shrink-0 px-4 py-3 sm:px-6 sm:py-4 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${
                   selected
                     ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400 bg-white dark:bg-gray-800'
                     : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
@@ -66,9 +66,9 @@ export default function RecipeTabs({ tabs }: { tabs: RecipeTab[] }) {
           id={`tab-panel-${tab.id}`}
           aria-labelledby={`tab-${tab.id}`}
           hidden={tab.id !== activeId}
-          className={`p-8 ${MARKDOWN_BODY_CLASSES}`}
+          className={`p-4 sm:p-6 md:p-8 ${MARKDOWN_BODY_CLASSES}`}
         >
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">
             {tab.title}
           </h2>
           {tab.content}

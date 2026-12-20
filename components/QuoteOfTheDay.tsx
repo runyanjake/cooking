@@ -25,7 +25,7 @@ export default function QuoteOfTheDay() {
   }, []);
 
   if (!quote) {
-    return <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">&nbsp;</p>;
+    return <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">&nbsp;</p>;
   }
 
   const content = quote.author ? (
@@ -55,7 +55,7 @@ export default function QuoteOfTheDay() {
   );
 
   return (
-    <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+    <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
       {wrapper}
     </p>
   );
